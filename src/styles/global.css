@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap');
+
+:root {
+  --bg:       #080B0A;
+  --surface:  #101714;
+  --surface2: #161E1B;
+  --green:    #00D99A;
+  --neon:     #18FFB0;
+  --white:    #F5F7F6;
+  --muted:    #87918C;
+  --purple:   #9945ff;
+  --blue:     #00d4ff;
+  --red:      #ff4455;
+  --yellow:   #ffdd00;
+  --border:   #1a3028;
+  --radius:   12px;
+  --shadow:   0 4px 32px rgba(0,0,0,.5);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--surface); }
+::-webkit-scrollbar-thumb { background:var(--green); border-radius:3px; }
+
+.orb   { font-family:'Orbitron', sans-serif; }
+.mono  { font-family:'Share Tech Mono', monospace; }
+
+/* ── GRID BG ── */
+.grid-bg {
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(0,217,154,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,217,154,.025) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 25s linear infinite;
+}
+@keyframes gridMove { to { background-position:60px 60px; } }
+
+/* ── PARTICLES ── */
+.particles-wrap { position:fixed; inset:0; pointer-events:none; z-index:0; }
+.particle {
+  position:absolute; border-radius:50%; animation:rise linear infinite;
+}
+@keyframes rise {
+  0%   { transform:translateY(100vh); opacity:0; }
+  10%  { opacity:.7; }
+  90%  { opacity:.7; }
+  100% { transform:translateY(-10vh); opacity:0; }
+}
+
+/* ── GLASS CARD ── */
+.glass {
+  background: rgba(16,23,20,.7);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+}
+.glass-green { border-color:rgba(0,217,154,.3); box-shadow:0 0 20px rgba(0,217,154,.08); }
+
+/* ── BUTTONS ── */
+.btn {
+  padding:12px 24px; border:none; border-radius:var(--radius);
+  font-family:'Orbitron', sans-serif; font-size:12px; font-weight:700;
+  cursor:pointer; transition:all .25s; letter-spacing:1px;
+}
+.btn-primary {
+  background:linear-gradient(135deg, var(--green), #00aa77);
+  color:#000;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,217,154,.4); }
+.btn-secondary {
+  background:transparent;
+  border:1px solid var(--green);
+  color:var(--green);
+}
+.btn-secondary:hover { background:rgba(0,217,154,.1); transform:translateY(-2px); }
+.btn-purple {
+  background:linear-gradient(135deg, var(--purple), #6622cc);
+  color:#fff;
+}
+.btn-purple:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(153,69,255,.4); }
+.btn-danger {
+  background:linear-gradient(135deg, var(--red), #aa2233);
+  color:#fff;
+}
+.btn:disabled { opacity:.4; cursor:not-allowed; transform:none !important; }
+
+/* ── XP BAR ── */
+.xp-bar-bg { height:6px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden; }
+.xp-bar-fill { height:100%; background:linear-gradient(90deg,var(--green),var(--neon)); border-radius:3px; transition:width .5s; }
+
+/* ── BADGE ── */
+.badge {
+  display:inline-block; padding:2px 10px; border-radius:20px;
+  font-size:9px; font-family:'Orbitron',sans-serif; font-weight:700; letter-spacing:1px;
+}
+.badge-live     { background:rgba(0,217,154,.2); color:var(--green); border:1px solid var(--green); }
+.badge-progress { background:rgba(255,221,0,.2);  color:var(--yellow); border:1px solid var(--yellow); }
+.badge-planned  { background:rgba(153,69,255,.2); color:var(--purple); border:1px solid var(--purple); }
+.badge-high     { background:rgba(255,68,85,.2);  color:var(--red);    border:1px solid var(--red); }
+.badge-med      { background:rgba(255,221,0,.2);  color:var(--yellow); border:1px solid var(--yellow); }
+.badge-low      { background:rgba(0,217,154,.2);  color:var(--green);  border:1px solid var(--green); }
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-family:'Orbitron', sans-serif; font-size:11px; letter-spacing:4px;
+  color:var(--green); text-transform:uppercase; margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--green),transparent); }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:24px; right:24px; z-index:9999;
+  background:var(--surface); border:1px solid var(--green);
+  border-radius:var(--radius); padding:12px 20px;
+  color:var(--green); font-size:13px; font-family:'Share Tech Mono',monospace;
+  transform:translateY(80px); opacity:0; transition:all .35s;
+  box-shadow:0 4px 24px rgba(0,0,0,.5);
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn  { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+@keyframes fadeOut { from{opacity:1} to{opacity:0} }
+@keyframes pulse   { 0%,100%{opacity:.6} 50%{opacity:1} }
+@keyframes spin    { to{transform:rotate(360deg)} }
+@keyframes float   { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-12px) rotate(2deg)} }
+@keyframes glow    { 0%,100%{box-shadow:0 0 10px rgba(0,217,154,.3)} 50%{box-shadow:0 0 30px rgba(0,217,154,.7)} }
+@keyframes scanH   { 0%{top:-2px} 100%{top:100vh} }
+
+.anim-fade-in  { animation:fadeIn .4s ease forwards; }
+.anim-pulse    { animation:pulse 2s infinite; }
+.anim-float    { animation:float 4s ease-in-out infinite; }
+.anim-glow     { animation:glow 2s ease-in-out infinite; }
+.anim-spin     { animation:spin .8s linear infinite; }
+
+/* ── CAT ── */
+.cat-img {
+  object-fit:contain;
+  filter:drop-shadow(0 0 16px rgba(0,217,154,.4));
+  animation:float 4s ease-in-out infinite;
+}
+
+/* ── SCANLINE ── */
+.scanline {
+  position:fixed; left:0; right:0; height:2px; pointer-events:none; z-index:999;
+  background:linear-gradient(90deg, transparent, var(--green), transparent);
+  animation:scanH 6s linear infinite; opacity:.2;
+}
+
+/* ── PROGRESS RING ── */
+.progress-ring { transform:rotate(-90deg); }
+.progress-ring-track { fill:none; stroke:rgba(255,255,255,.1); }
+.progress-ring-fill  { fill:none; stroke:var(--green); stroke-linecap:round; transition:stroke-dashoffset .6s; }

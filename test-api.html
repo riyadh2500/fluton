@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Etherscan API</title>
+</head>
+<body>
+    <h1>Etherscan API Test</h1>
+    <button onclick="testAPI()">Test API</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testAPI() {
+            const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045';
+            const apiKey = 'QWDP1S28MKVYBFS5682TH13A9N6BACRYS7';
+            
+            // Test V2 API
+            const url = `https://api.etherscan.io/v2/api?chainid=1&module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`;
+            
+            console.log('Testing URL:', url);
+            document.getElementById('result').textContent = 'Loading...';
+            
+            try {
+                const response = await fetch(url);
+                console.log('Status:', response.status);
+                console.log('Headers:', [...response.headers.entries()]);
+                
+                const text = await response.text();
+                console.log('Response text:', text);
+                
+                const data = JSON.parse(text);
+                document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+                
+                if (data.status === '1') {
+                    const ethBalance = (parseInt(data.result) / 1e18).toFixed(6);
+                    alert('Success! ETH Balance: ' + ethBalance);
+                } else {
+                    alert('API Error: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
