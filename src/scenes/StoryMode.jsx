@@ -269,6 +269,19 @@ const CHAPTER_CONTENT = {
   },
 }
 
+
+// Answer shuffling for story puzzles
+const SM_PATTERN = [1,3,1,4,2,1,2,3,4,1,3,2,1,2,3,4,1];
+let smPatternIdx = 0;
+function shufflePuzzleSM(puzzle) {
+  const pos = SM_PATTERN[smPatternIdx % SM_PATTERN.length] - 1;
+  smPatternIdx++;
+  const correctText = puzzle.options[puzzle.correct];
+  const others = puzzle.options.filter((_, i) => i !== puzzle.correct);
+  for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [others[i],others[j]]=[others[j],others[i]]; }
+  const newOpts = [...others]; newOpts.splice(pos, 0, correctText);
+  return { ...puzzle, options: newOpts, correct: pos };
+}
 export default function StoryMode({ save, setSave, goTo, showToast }) {
   const [view, setView]       = useState('map')
   const [chapter, setChapter] = useState(null)
@@ -280,6 +293,9 @@ export default function StoryMode({ save, setSave, goTo, showToast }) {
     if (ch.id > 1 && !save.chapters[ch.id-1]) {
       showToast('⚠️ Complete the previous chapter first!'); return
     }
+    smPatternIdx = 0;
+    const content = CHAPTER_CONTENT[ch.id];
+    content.steps = content.steps.map(s => s.type === 'puzzle' ? shufflePuzzleSM({...s}) : s);
     setChapter(ch); setStep(0); setAnswered(null); setSelected(null); setView('chapter')
   }
 

@@ -1,16 +1,15 @@
-import React, { useState, useEffect } from 'react'
+﻿import React, { useState, useEffect } from 'react'
 import { getLevelTitle } from '../systems/save.js'
 
 const MENU_ITEMS = [
-  { id:'dashboard',    label:'Continue Game',        icon:'▶',  color:'#00D99A', desc:'Resume your progress · Quiz & Story', highlight:true },
-  { id:'story',        label:'Story Mode',           icon:'📖', color:'#9945ff', desc:'6 Chapters · Missions · Puzzles' },
-  { id:'quiz',         label:'Quiz Arena',           icon:'🧠', color:'#00d4ff', desc:'12 Categories · 150+ Questions' },
-  { id:'tools',        label:'🛠️ PRIVACY TOOLS',    icon:'🛠️', color:'#ff4455', desc:'Gas Calculator · Privacy Checker · ZK Playground' },
-  { id:'minigames',    label:'Mini-Games',           icon:'🎮', color:'#ffdd00', desc:'FHE Lab · ZK Challenge · MEV Defender' },
-  { id:'knowledge',    label:'Knowledge Center',     icon:'📚', color:'#18FFB0', desc:'14 Lessons · Interactive Learning' },
-  { id:'ecosystem',    label:'Ecosystem Explorer',   icon:'🌐', color:'#00ff88', desc:'Fluton Architecture · Feature Map' },
-  { id:'achievements', label:'Achievements',         icon:'🏆', color:'#ffaa00', desc:'9 Achievements · Progress Tracker' },
-  { id:'settings',     label:'Settings',             icon:'⚙️', color:'#87918C', desc:'Save · Sound · Display' },
+  { id:'story',        label:'Story Mode',           icon:'\u{1F4D6}', color:'#9945ff', desc:'6 Chapters \u00B7 Missions \u00B7 Puzzles' },
+  { id:'quiz',         label:'Quiz Arena',           icon:'\u{1F9E0}', color:'#00d4ff', desc:'12 Categories \u00B7 150+ Questions' },
+  { id:'tools',        label:'\u{1F6E0}\uFE0F PRIVACY TOOLS', icon:'\u{1F6E0}\uFE0F', color:'#ff4455', desc:'Wallet Analyzer \u00B7 Privacy Checker' },
+  { id:'minigames',    label:'Mini-Games',           icon:'\u{1F3AE}', color:'#ffdd00', desc:'FHE Lab \u00B7 ZK Challenge \u00B7 MEV Defender' },
+  { id:'knowledge',    label:'Knowledge Center',     icon:'\u{1F4DA}', color:'#18FFB0', desc:'14 Lessons \u00B7 Interactive Learning' },
+  { id:'ecosystem',    label:'Ecosystem Explorer',   icon:'\u{1F310}', color:'#00ff88', desc:'Fluton Architecture \u00B7 Feature Map' },
+  { id:'achievements', label:'Achievements',         icon:'\u{1F3C6}', color:'#ffaa00', desc:'9 Achievements \u00B7 Progress Tracker' },
+  { id:'settings',     label:'Settings',             icon:'\u2699\uFE0F', color:'#87918C', desc:'Save \u00B7 Sound \u00B7 Display' },
 ]
 
 export default function MainMenu({ save, goTo }) {
@@ -27,7 +26,7 @@ export default function MainMenu({ save, goTo }) {
       <div style={{ padding:'12px 24px', display:'flex', justifyContent:'space-between', alignItems:'center',
         borderBottom:'1px solid #1a3028', background:'rgba(8,11,10,.8)', backdropFilter:'blur(10px)' }}>
         <div style={{ fontFamily:'Orbitron,sans-serif', fontSize:11, color:'#00D99A', letterSpacing:3 }}>
-          ⚡ FLUTON PROTOCOL
+          \u26A1 FLUTON PROTOCOL
         </div>
         <div style={{ display:'flex', gap:16, fontSize:11, color:'#87918C' }}>
           <span>Lv <strong style={{color:'#00D99A'}}>{save.player.level}</strong></span>
@@ -125,8 +124,8 @@ export default function MainMenu({ save, goTo }) {
 
         {/* Footer */}
         <div style={{ marginTop:40, fontSize:10, color:'rgba(135,145,140,.5)', textAlign:'center', letterSpacing:1 }}>
-          PRIVACY VAULT v1.0 · Educational Simulation · Not an official Fluton product<br/>
-          Built to teach Fluton Protocol concepts · fluton.io
+          PRIVACY VAULT v1.0 \u00B7 Educational Simulation \u00B7 Not an official Fluton product<br/>
+          Built to teach Fluton Protocol concepts \u00B7 fluton.io
         </div>
       </div>
     </div>

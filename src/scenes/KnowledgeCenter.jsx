@@ -94,13 +94,24 @@ const LESSONS = [
   },
 ]
 
+
+// Answer shuffling
+const KC_PATTERN = [1,3,1,4,2,1,2,3,4,1,3,2,1,2,3,4,1];
+function shuffleQuizKC(quiz, idx) {
+  const pos = KC_PATTERN[idx % KC_PATTERN.length] - 1;
+  const correctText = quiz.opts[quiz.correct];
+  const others = quiz.opts.filter((_, i) => i !== quiz.correct);
+  for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [others[i],others[j]]=[others[j],others[i]]; }
+  const newOpts = [...others]; newOpts.splice(pos, 0, correctText);
+  return { ...quiz, opts: newOpts, correct: pos };
+}
 export default function KnowledgeCenter({ save, setSave, goTo, showToast }) {
   const [lesson, setLesson]   = useState(null)
   const [quizDone, setQuizDone] = useState(false)
   const [selected, setSelected] = useState(null)
   const [answered, setAnswered] = useState(false)
 
-  function openLesson(l) { setLesson(l); setQuizDone(false); setSelected(null); setAnswered(false) }
+  function openLesson(l, idx) { const sl = { ...l, quiz: shuffleQuizKC(l.quiz, idx) }; setLesson(sl); setQuizDone(false); setSelected(null); setAnswered(false); }
 
   function answer(idx) {
     if (answered) return
@@ -177,7 +188,7 @@ export default function KnowledgeCenter({ save, setSave, goTo, showToast }) {
             return (
               <div key={l.id} className="glass" style={{ padding:'18px 20px', cursor:'pointer', transition:'all .25s',
                 borderColor: done?`${l.color}44`:'#1a3028' }}
-                onClick={() => openLesson(l)}
+                onClick={() => openLesson(l, LESSONS.indexOf(l))}
                 onMouseEnter={e=>e.currentTarget.style.borderColor=l.color+'66'}
                 onMouseLeave={e=>e.currentTarget.style.borderColor=done?`${l.color}44`:'#1a3028'}>
                 <div style={{ display:'flex', alignItems:'center', gap:14 }}>
